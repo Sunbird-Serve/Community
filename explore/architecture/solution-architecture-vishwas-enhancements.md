@@ -1,6 +1,6 @@
 # Solution Architecture - Vishwas Enhancements
 
-<figure><img src="../../.gitbook/assets/Serve Vishwas Credential Architecture.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/serve-vishwas-architecture-reference-style (2).png" alt=""><figcaption></figcaption></figure>
 
 The Serve Solution Architecture has been enhanced to incorporate **Vishwas, the trust layer of the Volunteering DPI**. These enhancements enable trusted identity verification, consent-based information sharing, claim attestation and the issuance of portable, verifiable credentials across the volunteering ecosystem.
 
