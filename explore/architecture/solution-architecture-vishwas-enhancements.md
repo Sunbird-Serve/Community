@@ -1,10 +1,12 @@
 # Solution Architecture - Vishwas Enhancements
 
-<figure><img src="../../.gitbook/assets/serve-vishwas-architecture-reference-style (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Serve Solution Architecture Overview.png" alt=""><figcaption></figcaption></figure>
 
-The Serve Solution Architecture has been enhanced to incorporate **Vishwas, the trust layer of the Volunteering DPI**. These enhancements enable trusted identity verification, consent-based information sharing, claim attestation and the issuance of portable, verifiable credentials across the volunteering ecosystem.
+The Serve Solution Architecture has been enhanced to incorporate Vishwas, the trust layer of the Volunteering DPI. These enhancements enable trusted identity verification, consent-based information sharing, claim attestation and the issuance of portable, verifiable credentials across the volunteering ecosystem.
 
-The existing microservice architecture remains unchanged, with additional capabilities introduced within the respective building blocks.
+The existing microservice architecture is retained, with additional capabilities introduced within the respective building blocks and clearer separation of their responsibilities.
+
+The architecture also supports modular adoption of SERVE as a Digital Public Good (DPG), enabling organisations to adopt relevant capabilities while integrating with their existing applications, identity systems and data.
 
 #### **1. Serve - Reference Solution**
 
@@ -46,24 +48,58 @@ Serve Volunteering manages the business workflows associated with establishing a
 
 Credentialing is designed as a **generic, schema-driven capability**, allowing new credential types to be introduced without significant changes to the underlying application.
 
-#### **4. Serve Hub - Verification and Integration**
+### 4. Pluggable Identity Module
 
-Serve Hub acts as the integration layer connecting Serve with external systems, verification providers and volunteering networks.
+Identity is designed as a foundational, replaceable capability rather than being tightly coupled with the volunteering business workflows.
 
-| **Components**                 | **Description**                                                                                                                                                       |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Agency Access                  | Enables organisations with their own applications and data to access Serve capabilities through standardised interfaces.                                              |
-| Identity & Agency Verification | Integrates with trusted external verification sources, such as Aadhaar-based identity verification and NGO Darpan, subject to applicable permissions and regulations. |
-| Credential Verification        | Enables verification of digitally issued credentials, including authenticity, issuer trust, validity and revocation status.                                           |
-| Network Interoperability       | Provides the foundation for future interoperability between independent volunteering networks through standardised protocols.                                         |
+SERVE provides a reference Identity implementation supporting:
 
-#### **5. Serve Fulfil and Serve Need**
+* Common User registration and management across all personas
+* Authentication through Keycloak
+* Email and mobile verification through the Verification capability
+* Identity mapping between authenticated identities and canonical User records
+* Integration with the User Registry
 
-No structural changes are introduced to these microservices.
+The reference Identity module is initially proposed to be packaged within Serve Volunteering, with clear separation from volunteer-specific business logic.
 
-Serve Fulfil acts as a source of contribution data, such as completed volunteering engagements, sessions delivered and volunteering hours, which can subsequently be used for credential issuance.
+The module is designed to be reusable within other SERVE deployment configurations and replaceable with an organisation's existing Identity and User management systems.
+
+Identity remains independent of Agency memberships and roles, allowing an individual to participate in multiple capacities across different organisations using a common identity.
+
+Volunteer-specific profile information and volunteering business workflows remain within the Volunteering domain.
+
+### 5. Serve Hub - Organisation, Verification and Integration
+
+Serve Hub provides the common organisational and verification foundation for the SERVE ecosystem.
+
+Its primary capabilities include:
+
+* Agency and Organisation onboarding
+* Agency review, attestation and activation
+* Agency lifecycle management
+* Memberships and role management
+* Identity, Agency and other verification capabilities
+* Credential verification
+* External system integration
+* Future network interoperability
+
+Serve Hub enables organisations to establish their identity and participation within the volunteering ecosystem, while providing reusable verification capabilities that can be consumed by other SERVE components.
+
+Verification is designed as a generic capability, enabling integration with different verification providers without tightly coupling verification mechanisms with individual business workflows.
+
+As the Volunteering DPI evolves, Serve Hub will also support interoperability with external volunteering platforms and networks.
+
+Serve Hub is not designed as a central gateway through which all SERVE transactions must pass. The respective microservices continue to own and expose their business capabilities.
+
+#### **6. Serve Fulfil and Serve Need**
+
+The existing business responsibilities of Serve Fulfil and Serve Need are retained.
+
+Serve Fulfil acts as a source of contribution data, such as completed volunteering engagements, sessions delivered and volunteering hours, which can subsequently be used for claims, attestation and credential issuance.
 
 Serve Need can consume verified claims and credentials to support eligibility checks and need-specific volunteer requirements.
+
+Both microservices leverage the common organisational foundation provided by Serve Hub and the configured Identity implementation, while retaining ownership of their respective business workflows.
 
 ### **Credential Trust Model**
 
@@ -71,10 +107,22 @@ The architecture adopts the Issuer–Holder–Verifier model, enabling trust to 
 
 <figure><img src="../../.gitbook/assets/image (9).png" alt=""><figcaption></figcaption></figure>
 
-### **Architectural Outcome**
+### Modular Adoption
 
-With these enhancements, Serve evolves from a volunteering management platform into an infrastructure that enables **portable, verifiable and interoperable trust**.
+SERVE is designed to enable organisations to adopt relevant business capabilities without necessarily replacing their existing technology ecosystem.
+
+An organisation may adopt Serve Volunteering for volunteer management, consent, claims and credentials, along with the common organisational capabilities provided by Serve Hub, without adopting Serve Need or Serve Fulfil.
+
+Similarly, organisations may adopt the relevant Need management capabilities or the complete SERVE reference solution.
+
+The pluggable Identity architecture enables organisations to use the SERVE reference Identity implementation or integrate with their existing Identity and User management systems.
+
+### Architectural Outcome
+
+With these enhancements, SERVE evolves from a volunteering management platform into an infrastructure that enables portable, verifiable and interoperable trust.
 
 Volunteers can carry their verified identity, skills, experience and contributions across organisations, while organisations can establish trust without necessarily repeating the entire verification and assessment process.
 
-The architecture maintains a clear separation between business workflows, registry and credential infrastructure, external verification and volunteer-facing experiences, enabling Vishwas to evolve independently while supporting the larger vision of the Volunteering DPI.
+The architecture maintains a clear separation between volunteering business workflows, organisational management, identity, registry and credential infrastructure, external verification and volunteer-facing experiences.
+
+By supporting modular adoption and integration with existing organisational systems, SERVE strengthens its value as a Digital Public Good while enabling the larger vision of the Volunteering DPI.
